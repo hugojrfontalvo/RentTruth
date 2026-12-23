@@ -1643,7 +1643,7 @@ export default async function LandlordDashboardPage({
           </section>
           ) : null}
 
-          <section className="mt-6 rounded-[26px] border border-slate-200 bg-white/92 p-4 shadow-lg shadow-slate-200/60 backdrop-blur sm:mt-8 sm:rounded-[32px] sm:p-7">
+          <section className="mt-6 rounded-[26px] border border-slate-200 bg-white/92 p-2 shadow-lg shadow-slate-200/60 backdrop-blur sm:mt-8 sm:rounded-[32px] sm:p-7">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">
@@ -1662,7 +1662,7 @@ export default async function LandlordDashboardPage({
               {propertyGroups.map((group) => (
                 <section
                   key={group.property.id}
-                  className="rounded-[28px] border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-5 shadow-md shadow-slate-200/60"
+                  className="rounded-[28px] border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-3 sm:p-5 shadow-md shadow-slate-200/60"
                 >
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
@@ -1683,7 +1683,7 @@ export default async function LandlordDashboardPage({
                       <article
                         key={ticket.id}
                         id={`ticket-${ticket.id}`}
-                        className="rounded-[24px] border border-white/80 bg-white p-5"
+                        className="rounded-[24px] border border-white/80 bg-white p-3 sm:p-5"
                       >
                         <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
                           <div className="max-w-3xl">
