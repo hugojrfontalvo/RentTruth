@@ -1,3 +1,4 @@
+import { isVendorFeeProvided } from "@/lib/vendor-fees";
 import { saveVendorProfileAction } from "@/app/actions/vendor";
 import { VendorServiceAreaFields } from "@/components/vendor-service-area-fields";
 import {
@@ -129,6 +130,7 @@ export function VendorProfileForm({
         </div>
       </section>
 
+      <p className="text-sm text-slate-600">Leave a fee blank if not provided. Enter 0 if there is no charge. Previously saved $0 fees need confirmation.</p>
       <section className="grid gap-5 md:grid-cols-3">
         <label className="block">
           <span className="mb-2 block text-sm font-semibold text-slate-700">Hourly rate</span>
@@ -137,7 +139,7 @@ export function VendorProfileForm({
             min="0"
             step="1"
             name="hourlyRate"
-            defaultValue={profile?.hourlyRate ?? ""}
+            defaultValue={isVendorFeeProvided(profile?.hourlyRate, profile?.feeProvided?.hourlyRate) ? profile?.hourlyRate : ""}
             className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 outline-none transition focus:border-orange-300 focus:bg-white focus:ring-4 focus:ring-orange-100"
           />
         </label>
@@ -148,7 +150,7 @@ export function VendorProfileForm({
             min="0"
             step="1"
             name="emergencyRate"
-            defaultValue={profile?.emergencyRate ?? ""}
+            defaultValue={isVendorFeeProvided(profile?.emergencyRate, profile?.feeProvided?.emergencyRate) ? profile?.emergencyRate : ""}
             className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 outline-none transition focus:border-orange-300 focus:bg-white focus:ring-4 focus:ring-orange-100"
           />
         </label>
@@ -159,7 +161,7 @@ export function VendorProfileForm({
             min="0"
             step="1"
             name="tripFee"
-            defaultValue={profile?.tripFee ?? ""}
+            defaultValue={isVendorFeeProvided(profile?.tripFee, profile?.feeProvided?.tripFee) ? profile?.tripFee : ""}
             className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 outline-none transition focus:border-orange-300 focus:bg-white focus:ring-4 focus:ring-orange-100"
           />
         </label>

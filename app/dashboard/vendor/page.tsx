@@ -155,6 +155,10 @@ function TenantPhotoPreview({
 }
 
 function getVendorErrorMessage(error?: string) {
+  if (error === "invalid-fees") {
+    return "Enter a nonnegative number for each fee, or leave it blank.";
+  }
+
   if (error === "missing-profile-fields") {
     return "Add the business name, legal contact, phone, service area, and at least one service category before saving your vendor profile.";
   }

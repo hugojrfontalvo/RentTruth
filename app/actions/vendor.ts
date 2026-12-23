@@ -1,5 +1,6 @@
 "use server";
 
+import { isValidVendorFeeInput } from "@/lib/vendor-fees";
 import { redirect } from "next/navigation";
 import { getSession } from "@/app/actions/auth";
 import {
@@ -105,6 +106,11 @@ function buildVendorProfileInput(
     hourlyRate: Number(readString(formData, "hourlyRate") || "0"),
     emergencyRate: Number(readString(formData, "emergencyRate") || "0"),
     tripFee: Number(readString(formData, "tripFee") || "0"),
+    feeProvided: {
+      hourlyRate: readString(formData, "hourlyRate") !== "",
+      emergencyRate: readString(formData, "emergencyRate") !== "",
+      tripFee: readString(formData, "tripFee") !== "",
+    },
     pricingNotes: readString(formData, "pricingNotes"),
     commonRepairCosts: readString(formData, "commonRepairCosts"),
     baselineRepairPricing: readBaselineRepairPricing(formData, existingProfile),
@@ -157,6 +163,11 @@ export async function saveVendorProfileAction(formData: FormData) {
     serviceCities.length === 0
   ) {
     redirect("/dashboard/vendor?error=missing-profile-fields");
+  }
+
+  const feeKeys = ["hourlyRate", "emergencyRate", "tripFee"] as const;
+  if (feeKeys.some((key) => !isValidVendorFeeInput(readString(formData, key)))) {
+    redirect("/dashboard/vendor?error=invalid-fees");
   }
 
   const profile = buildVendorProfileInput(session.id, session.email, formData);
