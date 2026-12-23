@@ -214,3 +214,25 @@ test("dashboard source keeps active ticket sections above lower ticket history/t
   );
   assert.ok(landlordPage.includes("href={`#messages-${primaryActiveTicket.ticket.id}`}"));
 });
+
+test("repair chat labels name the other role", () => {
+  const React = require("react");
+  const { renderToStaticMarkup } = require("react-dom/server");
+  const { TicketMessageThreadClient } = require("../components/ticket-message-thread-client.tsx");
+  for (const [role, other] of [["tenant", "landlord"], ["landlord", "tenant"]]) {
+    const markup = renderToStaticMarkup(
+      React.createElement(TicketMessageThreadClient, {
+        ticketId: "ticket-test",
+        currentRole: role,
+        ticketTitle: "AC not cooling",
+        initialMessages: [],
+        sendMessageAction: async () => null,
+        markReadcAction: async () => ({ markedCount: 0 }),
+      }),
+      );
+    assert.ok(markup.includes(`Chat with your ${other}`));
+    assert.ok(markup.includes(`placeholder="Message your ${other}"`));
+    assert.ok(!markup.includes(`Chat with your ${role}`));
+    assert.ok(!markup.includes(`placeholder="Message your ${role}"`));
+  }
+});
