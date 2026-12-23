@@ -174,7 +174,7 @@ export function VendorSelectionPanel({
   const mostCompleteVerification = getMostCompleteVerificationVendor(interestedVendors);
 
   return (
-    <div className="mt-5 w-full max-w-full overflow-hidden rounded-[24px] border border-slate-200 bg-slate-50/90 p-3 [box-sizing:border-box] sm:rounded-[28px] sm:p-6">
+    <div className="mt-5 w-full max-w-full overflow-hidden rounded-[24px] border border-slate-200 bg-slate-50/90 p-2 [box-sizing:border-box] sm:rounded-[28px] sm:p-6">
       <div className="grid w-full max-w-full gap-4">
         <div className="min-w-0 max-w-full [overflow-wrap:anywhere]">
           <p className="break-words text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">
@@ -203,7 +203,7 @@ export function VendorSelectionPanel({
         </div>
       </div>
 
-      <article className="mt-5 w-full max-w-full rounded-[24px] border border-sky-200 bg-sky-50 p-4 [box-sizing:border-box] [overflow-wrap:anywhere] sm:rounded-[28px] sm:p-5">
+      <article className="mt-5 w-full max-w-full rounded-[24px] border border-sky-200 bg-sky-50 p-3 [box-sizing:border-box] [overflow-wrap:anywhere] sm:rounded-[28px] sm:p-5">
         <h6 className="break-words font-display text-2xl font-semibold tracking-tight text-ink [overflow-wrap:anywhere]">
           Compare vendors
         </h6>
@@ -256,7 +256,7 @@ export function VendorSelectionPanel({
           return (
             <article
               key={`${vendor.userId}-vertical`}
-              className="w-full max-w-full rounded-[24px] border border-slate-200 bg-white p-4 [box-sizing:border-box] [overflow-wrap:anywhere] sm:rounded-[28px] sm:p-5"
+              className="w-full max-w-full rounded-[24px] border border-slate-200 bg-white p-3 [box-sizing:border-box] [overflow-wrap:anywhere] sm:rounded-[28px] sm:p-5"
             >
               <div className="grid max-w-full gap-2">
                 <span
@@ -407,7 +407,7 @@ export function VendorSelectionPanel({
         ) : null}
       </div>
 
-      <details className="mt-5 w-full max-w-full rounded-[22px] border border-slate-200 bg-white p-4 [box-sizing:border-box] sm:rounded-[24px] sm:p-5">
+      <details className="mt-5 w-full max-w-full rounded-[22px] border border-slate-200 bg-white p-3 [box-sizing:border-box] sm:rounded-[24px] sm:p-5">
         <summary className="cursor-pointer list-none break-words text-sm font-semibold uppercase tracking-[0.16em] text-slate-600 [overflow-wrap:anywhere]">
           Use my own vendor
         </summary>
