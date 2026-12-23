@@ -301,7 +301,7 @@ export default async function SignupPage({ searchParams }: SignupPageProps) {
       sideCaption={content.caption}
       footerText="Already have an account?"
       footerLinkLabel="Log in"
-      footerLinkHref="/login"
+      footerLinkHref={`/login?role=${selectedRole}`}
     >
       <SignupForm selectedRole={selectedRole} error={params.error} />
     </AuthShell>

@@ -186,7 +186,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       sideCaption="The login experience mirrors the live marketplace: renters, landlords, vendors, and admin each land in the workspace built for their role."
       footerText="Need an account?"
       footerLinkLabel="Create one"
-      footerLinkHref="/signup"
+      footerLinkHref={`/signup?role=${selectedRole}`}
     >
       <LoginForm selectedRole={selectedRole} error={params.error} />
     </AuthShell>
