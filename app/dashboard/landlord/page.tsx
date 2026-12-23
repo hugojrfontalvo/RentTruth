@@ -1,3 +1,4 @@
+import { isVendorFeeProvided } from "@/lib/vendor-fees";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession, logoutAction } from "@/app/actions/auth";
@@ -269,9 +270,9 @@ function getVendorCardsForTicket(ticket: {
       userId: vendorProfile.userId,
       businessName: vendorProfile.businessName,
       serviceCategories: vendorProfile.serviceCategories ?? [],
-      hourlyRate: vendorProfile.hourlyRate ?? 0,
-      emergencyRate: vendorProfile.emergencyRate ?? 0,
-      tripFee: vendorProfile.tripFee ?? 0,
+      hourlyRate: isVendorFeeProvided(vendorProfile.hourlyRate, vendorProfile.feeProvided?.hourlyRate) ? vendorProfile.hourlyRate : null,
+      emergencyRate: isVendorFeeProvided(vendorProfile.emergencyRate, vendorProfile.feeProvided?.emergencyRate) ? vendorProfile.emergencyRate : null,
+      tripFee: isVendorFeeProvided(vendorProfile.tripFee, vendorProfile.feeProvided?.tripFee) ? vendorProfile.tripFee : null,
       pricingNotes: vendorProfile.pricingNotes ?? "",
       commonRepairCosts: vendorProfile.commonRepairCosts ?? "",
       baselineRepairPricing: vendorProfile.baselineRepairPricing ?? [],

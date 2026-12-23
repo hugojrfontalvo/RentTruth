@@ -2,9 +2,9 @@ type VendorCard = {
   userId: string;
   businessName: string;
   serviceCategories: string[];
-  hourlyRate: number;
-  emergencyRate: number;
-  tripFee: number;
+  hourlyRate: number | null;
+  emergencyRate: number | null;
+  tripFee: number | null;
   pricingNotes: string;
   commonRepairCosts: string;
   baselineRepairPricing: Array<{
@@ -67,12 +67,18 @@ function getComplianceBadgeTone(label: string) {
   return "border-amber-200 bg-amber-50 text-amber-800";
 }
 
+function formatFee(value: number | null) {
+  return value === null ? "Not provided" : `$${value}`;
+}
+
 function getLowestVendor(
   vendors: VendorCard[],
   key: "hourlyRate" | "emergencyRate" | "tripFee",
 ) {
   return vendors.reduce<VendorCard | null>((lowest, vendor) => {
-    if (!lowest || vendor[key] < lowest[key]) {
+    const value = vendor[key];
+    const lowestValue = lowest?.[key] ?? null;
+    if (value !== null && (lowestValue === null || value < lowestValue)) {
       return vendor;
     }
 
@@ -283,9 +289,9 @@ export function VendorSelectionPanel({
               </p>
 
               <div className="mt-4 grid w-full max-w-full gap-2">
-                <DetailRow label="Hourly rate" value={`$${vendor.hourlyRate}`} />
-                <DetailRow label="Emergency rate" value={`$${vendor.emergencyRate}`} />
-                <DetailRow label="Trip fee" value={`$${vendor.tripFee}`} />
+                <DetailRow label="Hourly rate" value={formatFee(vendor.hourlyRate)} />
+                <DetailRow label="Emergency rate" value={formatFee(vendor.emergencyRate)} />
+                <DetailRow label="Trip fee" value={formatFee(vendor.tripFee)} />
                 <DetailRow label="Completed jobs" value={vendor.jobsCompleted} />
                 <DetailRow label="Average arrival" value={vendor.averageArrivalTime} />
                 <DetailRow label="Average completion" value={vendor.averageCompletionTime} />
