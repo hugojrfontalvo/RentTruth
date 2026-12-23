@@ -17,6 +17,7 @@ import {
   getRepairAttachmentRejectionReason,
   isIphoneBlobPhotoUpload,
   isSupportedRepairAttachment,
+  selectRepairUpload,
   normalizeRepairAttachmentMimeType,
 } from "@/lib/repair-attachment-validation";
 import { saveRepairAttachmentFile } from "@/lib/upload-storage";
@@ -34,21 +35,6 @@ function getNormalizedRepairAttachmentName(input: {
   return input.fileName;
 }
 
-function getUploadedRepairFile(formData: FormData) {
-  const candidates = [
-    formData.get("cameraPhoto"),
-    formData.get("supportingFile"),
-    formData.get("photo"),
-  ];
-
-  return candidates.find(
-    (value) =>
-      value &&
-      typeof value === "object" &&
-      "name" in value &&
-      String(value.name || "").trim(),
-  );
-}
 
 export async function submitTenantRepairRequest(formData: FormData) {
   const session = await getSession();
@@ -67,7 +53,10 @@ export async function submitTenantRepairRequest(formData: FormData) {
   const description = String(formData.get("description") ?? "").trim();
   const urgent = formData.get("urgent") === "on";
   const property = findPropertyById(session.propertyId);
-  const photoFile = getUploadedRepairFile(formData);
+  const { file: photoFile, emptyNamedFile } = selectRepairUpload(formData);
+  if (emptyNamedFile) {
+    redirect("/dashboard/tenant?error=attachment-empty");
+  }
   let photoPlaceholder = "No photo uploaded";
   let attachment = null;
 
@@ -124,11 +113,6 @@ export async function submitTenantRepairRequest(formData: FormData) {
         fileName: normalizedFileName,
         mimeType: safeMimeType,
         dataUrl: savedFile.fileUrl,
-      });
-    } else if (fileName) {
-      attachment = createRepairTicketAttachment({
-        fileName: normalizedFileName,
-        mimeType: mimeType || "application/octet-stream",
       });
     }
   }

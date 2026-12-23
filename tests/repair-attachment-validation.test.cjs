@@ -57,3 +57,36 @@ test("repair attachment validation keeps existing supported formats", () => {
   assert.equal(isSupportedRepairAttachment({ fileName: "repair.pdf", mimeType: "application/pdf" }), true);
   assert.equal(isSupportedRepairAttachment({ fileName: "repair.txt", mimeType: "text/plain" }), false);
 });
+
+test("repair upload selection ignores empty browser placeholders", () => {
+  const { selectRepairUpload } = require("../lib/repair-attachment-validation.ts");
+  const form = new FormData();
+  form.set("cameraPhoto", new Blob([], { type: "application/octet-stream" }));
+  form.set("supportingFile", new File([], "", { type: "application/octet-stream" }));
+  assert.deepEqual(selectRepairUpload(form), { file: undefined, emptyNamedFile: false });
+});
+
+test("repair upload selection rejects a genuinely named empty file", () => {
+  const { selectRepairUpload } = require("../lib/repair-attachment-validation.ts");
+  const form = new FormData();
+  form.set("supportingFile", new File([], "empty.jpg", { type: "image/jpeg" }));
+  assert.deepEqual(selectRepairUpload(form), { file: undefined, emptyNamedFile: true });
+});
+
+test("repair upload selection retains nonempty files after placeholders", () => {
+  const { selectRepairUpload } = require("../lib/repair-attachment-validation.ts");
+  const form = new FormData();
+  form.set("cameraPhoto", new Blob([], { type: "application/octet-stream" }));
+  form.set("supportingFile", new File(["photo"], "repair.jpg", { type: "image/jpeg" }));
+  const selected = selectRepairUpload(form);
+  assert.equal(selected.file.name, "repair.jpg");
+  assert.equal(selected.file.size, 5);
+  assert.equal(selected.emptyNamedFile, false);
+  const blobForm = new FormData();
+  blobForm.set("cameraPhoto", new Blob(["photo"], { type: "application/octet-stream" }));
+  const blob = selectRepairUpload(blobForm);
+  assert.equal(blob.file.name, "blob");
+  assert.equal(blob.file.size, 5);
+  assert.equal(blob.emptyNamedFile, false);
+});
+

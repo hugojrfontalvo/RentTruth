@@ -586,6 +586,12 @@ export default async function TenantDashboardPage({
             </div>
           ) : null}
 
+          {params.error === "attachment-empty" ? (
+            <div className="mt-6 rounded-[28px] border border-rose-200 bg-rose-50 px-5 py-4 text-sm font-medium text-rose-700 shadow-sm">
+              The selected file is empty. Choose another file or submit without an attachment.
+            </div>
+          ) : null}
+
           {params.error === "attachment-too-large" ? (
             <div className="mt-6 rounded-[28px] border border-rose-200 bg-rose-50 px-5 py-4 text-sm font-medium text-rose-700 shadow-sm">
               Photo is too large. Please choose a smaller image or retake the photo.
