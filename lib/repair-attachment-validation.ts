@@ -84,3 +84,19 @@ export function getRepairAttachmentRejectionReason(input: {
 
   return `unsupported-extension:${extension || "none"}`;
 }
+
+export function selectRepairUpload(formData: FormData): { file?: File; emptyNamedFile: boolean } {
+  const candidates = ["cameraPhoto", "supportingFile", "photo"]
+    .map((key) => formData.get(key))
+    .filter((value): value is File =>
+      value !== null && typeof value !== "string" && value.name.trim().length > 0,
+    );
+  const file = candidates.find((value) => value.size > 0);
+  const emptyNamedFile = !file && candidates.some((value) =>
+    value.size === 0 &&
+    !(value.name.trim().toLowerCase() === "blob" &&
+      (!value.type || value.type.toLowerCase() === "application/octet-stream")),
+  );
+  return { file, emptyNamedFile };
+}
+

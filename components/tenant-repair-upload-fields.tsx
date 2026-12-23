@@ -178,6 +178,14 @@ export function TenantRepairUploadFields() {
     setUploadError(null);
     setSelectedUpload(null);
 
+    if (file.size === 0) {
+      clearOtherInput(source);
+      const activeInput = source === "camera" ? cameraInputRef.current : fileInputRef.current;
+      if (activeInput) activeInput.value = "";
+      setUploadError("The selected file is empty. Choose another file or submit without an attachment.");
+      return;
+    }
+
     if (!isSupportedRepairAttachment({ fileName: file.name, mimeType: file.type })) {
       console.log("ticket upload rejected", {
         reason: getRepairAttachmentRejectionReason({ fileName: file.name, mimeType: file.type }),
