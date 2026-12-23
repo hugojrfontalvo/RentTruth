@@ -236,6 +236,7 @@ export type VendorProfile = {
   hourlyRate: number;
   emergencyRate: number;
   tripFee: number;
+  feeProvided?: Partial<Record<"hourlyRate" | "emergencyRate" | "tripFee", boolean>>;
   pricingNotes: string;
   commonRepairCosts: string;
   baselineRepairPricing: VendorBaselineRepairPrice[];
